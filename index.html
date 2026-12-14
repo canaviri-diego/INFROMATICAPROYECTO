@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Impacto de la IA en el aprendizaje de programación · Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top__txt">
+      <span class="badge">Encuesta 2026 · La Paz y El Alto · 15 variables completas</span>
+      <h1>Impacto de la Inteligencia Artificial en el aprendizaje de programación</h1>
+      <p class="sub">Estudiantes de Informática e Ingeniería de Sistemas · UMSA, UPEA y UNIFRANZ</p>
+      <div class="top__acc">
+        <button id="btnNueva" class="btn btn--sol" type="button">+ Registrar nueva encuesta</button>
+        <button id="btnSubir" class="btn" type="button">⬆ Subir base de datos</button>
+        <button id="btnDescargar" class="btn" type="button">⬇ Descargar Excel</button>
+        <button id="btnCsv" class="btn" type="button">⬇ Exportar CSV</button>
+        <button id="btnOriginal" class="btn" type="button" hidden>Volver a los datos originales</button>
+        <input id="archivo" type="file" accept=".xlsx,.csv" hidden>
+      </div>
+      <p><span id="estado" class="estado" role="status"></span></p>
+    </div>
+    <div class="top__robot">
+      <svg viewBox="0 0 320 360" role="img" aria-label="Robot de inteligencia artificial">
+        <defs>
+          <radialGradient id="rg" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#00e5ff" stop-opacity=".38"/><stop offset="1" stop-color="#00e5ff" stop-opacity="0"/></radialGradient>
+          <linearGradient id="rh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eaf6ff"/><stop offset=".55" stop-color="#8fb4d8"/><stop offset="1" stop-color="#355a86"/></linearGradient>
+          <linearGradient id="rv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050d1a"/><stop offset="1" stop-color="#0b2848"/></linearGradient>
+        </defs>
+        <circle cx="160" cy="175" r="152" fill="url(#rg)"/>
+        <g stroke="#00e5ff" stroke-opacity=".4" fill="none" stroke-width="1.5"><path d="M18 92 L68 132 L48 204"/><path d="M302 82 L254 128 L292 214"/><path d="M38 292 L92 252"/><path d="M286 288 L236 252"/></g>
+        <g fill="#00e5ff"><circle cx="18" cy="92" r="3.5"/><circle cx="68" cy="132" r="4.5"/><circle cx="48" cy="204" r="3.5"/><circle cx="302" cy="82" r="3.5"/><circle cx="254" cy="128" r="4.5"/><circle cx="292" cy="214" r="3.5"/><circle cx="38" cy="292" r="3.5"/><circle cx="286" cy="288" r="3.5"/></g>
+        <line x1="160" y1="40" x2="160" y2="72" stroke="#8fb4d8" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="160" cy="32" r="9" fill="#00e5ff" class="pulso"/>
+        <rect x="50" y="124" width="26" height="68" rx="11" fill="#3b82f6"/><rect x="244" y="124" width="26" height="68" rx="11" fill="#3b82f6"/>
+        <rect x="58" y="140" width="9" height="36" rx="4" fill="#00e5ff" opacity=".85"/><rect x="253" y="140" width="9" height="36" rx="4" fill="#00e5ff" opacity=".85"/>
+        <rect x="70" y="68" width="180" height="152" rx="60" fill="url(#rh)"/>
+        <rect x="90" y="100" width="140" height="90" rx="40" fill="url(#rv)" stroke="#00e5ff" stroke-opacity=".7" stroke-width="2"/>
+        <g class="ojos"><ellipse cx="127" cy="141" rx="14" ry="18" fill="#00e5ff"/><ellipse cx="193" cy="141" rx="14" ry="18" fill="#00e5ff"/><ellipse cx="122" cy="134" rx="4" ry="5" fill="#fff" opacity=".85"/><ellipse cx="188" cy="134" rx="4" ry="5" fill="#fff" opacity=".85"/></g>
+        <path d="M141 172 Q160 183 179 172" stroke="#00e5ff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <rect x="140" y="218" width="40" height="24" fill="#5d7ea3"/>
+        <path d="M66 346 Q66 252 160 244 Q254 252 254 346 Z" fill="url(#rh)"/>
+        <circle cx="160" cy="294" r="21" fill="#050d1a" stroke="#00e5ff" stroke-width="3"/><circle cx="160" cy="294" r="9" fill="#00e5ff" class="pulso"/>
+        <g stroke="#355a86" stroke-width="2" fill="none" stroke-linecap="round"><path d="M100 300 H128"/><path d="M192 300 H220"/><path d="M110 322 H134"/><path d="M186 322 H210"/></g>
+      </svg>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Secciones">
+    <button data-t="resumen">Resumen</button><button data-t="estadistica">Calculadora estadística</button><button data-t="comparar">Comparación</button>
+    <button data-t="preguntas">Preguntas P1–P15</button><button data-t="base">Base de datos</button><button data-t="galeria">Trabajo de campo</button>
+  </nav>
+
+  <main>
+    <section class="kpis" data-tab="resumen" id="kpis" aria-label="Indicadores principales"></section>
+
+    <section class="filtros" aria-label="Filtro por universidad">
+      <h2 class="sec">Filtrar por universidad</h2>
+      <div class="botones" id="botones" role="group"></div>
+      <div class="info" data-tab="resumen" id="info" aria-live="polite"></div>
+    </section>
+
+    <section class="est" data-tab="estadistica" id="estadistica" aria-label="Calculadora estadística">
+      <h2 class="sec">Calculadora estadística</h2>
+      <p class="sub">Aplicamos lo visto en clase sobre las encuestas del filtro elegido: elige un módulo.</p>
+      <div class="mods" id="mods"></div>
+      <div class="panel" id="panel"></div>
+    </section>
+
+    <section data-tab="comparar" id="comparar" aria-label="Comparación por universidad">
+      <h2 class="sec">Comparación entre universidades</h2>
+      <div class="comparar" id="comparacion"></div>
+    </section>
+
+    <p class="glosario" data-tab="preguntas"><b>nᵢ</b> frecuencia absoluta · <b>fᵢ</b> = nᵢ / N relativa · <b>fᵢ %</b> = fᵢ × 100 · <b>Nᵢ</b> absoluta acumulada · <b>Fᵢ</b> relativa acumulada · <b>Fᵢ %</b> porcentaje acumulado</p>
+    <section class="grid" data-tab="preguntas" id="preguntas" aria-label="Resultados por pregunta"></section>
+
+    <section data-tab="base" id="base" aria-label="Base de datos">
+      <h2 class="sec">Base de datos de la encuesta</h2>
+      <div class="dbbar">
+        <input id="dbBuscar" type="search" placeholder="Buscar por universidad, respuesta o comentario…" aria-label="Buscar en la base de datos">
+        <span id="dbCuenta" class="estado"></span>
+      </div>
+      <div class="dbwrap"><table class="t db" id="dbTabla"></table></div>
+      <details class="dicc"><summary>Diccionario de variables (P1–P15)</summary><div id="dicc"></div></details>
+    </section>
+
+    <section class="galeria" data-tab="galeria" aria-label="Galería de evidencias">
+      <h2 class="sec">Trabajo de campo: así encuestamos</h2>
+      <div class="galeria__grid" id="galeria"></div>
+    </section>
+  </main>
+  <dialog id="dlg"><form id="fNueva" method="dialog"><h3>Registrar nueva encuesta</h3><div id="campos"></div>
+    <div class="top__acc"><button class="btn btn--sol" value="ok">Guardar encuesta</button><button class="btn" value="no" formnovalidate>Cancelar</button></div></form></dialog>
+  <footer class="pie">
+    <p>Muestreo estratificado por universidad con criterio del 6 % del ingreso anual (criterio académico, no probabilístico).
+       Los porcentajes se calculan sobre las respuestas válidas de cada pregunta.</p>
+  </footer>
+
+  <script src="lib/chart.umd.js"></script>
+  <script>window.Chart || document.write('<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"><\/script>');</script>
+  <script src="js/data.js"></script>
+  <script src="js/estadistica.js"></script>
+  <script src="lib/exceljs.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/base.js"></script>
+</body>
+</html>
