@@ -66,7 +66,7 @@ window.EST = (function () {
   function tabla(head, rows, foot) { return '<div class="tw"><table class="t"><thead><tr><th>' + head.join("</th><th>") + "</th></tr></thead><tbody>" +
     rows.map(function (r) { return "<tr><td>" + r.join("</td><td>") + "</td></tr>"; }).join("") + "</tbody>" + (foot ? "<tfoot><tr><td>" + foot.join("</td><td>") + "</td></tr></tfoot>" : "") + "</table></div>"; }
   function canvas(id) { return '<div class="chart"><canvas id="e_' + id + '"></canvas></div>'; }
-  function ch(id, cfg) { if (cx[id]) cx[id].destroy(); cfg.options = cfg.options || {}; cfg.options.maintainAspectRatio = false; cx[id] = new Chart($("e_" + id).getContext("2d"), cfg); }
+  function ch(id, cfg) { if (cx[id]) cx[id].destroy(); cfg.options = cfg.options || {}; cfg.options.maintainAspectRatio = false; cfg.options.animation = false; cx[id] = new Chart($("e_" + id).getContext("2d"), cfg); }
   function ejes(xt, yt) { return { x: { grid: { color: G }, title: { display: !!xt, text: xt || "" } }, y: { grid: { color: G }, beginAtZero: true, title: { display: !!yt, text: yt || "" } } }; }
 
   // ---------- 1. Análisis descriptivo ----------
@@ -178,6 +178,7 @@ window.EST = (function () {
     }).join("");
   }
   function dibujar() {
+    var ae = document.activeElement, foco = ae && ae.getAttribute && ae.closest && ae.closest("#panel") ? ae.getAttribute("data-k") : null;
     Object.keys(cx).forEach(function (k) { try { cx[k].destroy(); } catch (e) {} }); cx = {};
     var tit = MODS.filter(function (m) { return m[0] === st.mod; })[0], r;
     try { r = FN[st.mod](); }
@@ -185,16 +186,22 @@ window.EST = (function () {
     $("panel").innerHTML = '<div class="panel__top"><h3>' + tit[1] + " " + tit[2] + '</h3><span class="tag">n = ' + R.length + " · " + window.DASH.uni() + '</span></div><div class="ctl">' + r.ctl + '</div><div class="res">' + r.out + "</div>";
     pend = r.fin || null;
     pintar();
+    if (foco) { var e2 = document.querySelector('#panel [data-k="' + foco + '"]'); if (e2) { e2.focus(); } }
   }
   // Los gráficos solo se crean cuando la sección es visible (si no, Chart.js los dibuja en 0×0 y quedan en blanco).
   var pend = null;
   function pintar() {
     var p = $("panel");
-    if (!pend || !p || !p.offsetParent) return;
+    if (!pend || !p || !p.getClientRects().length) return;
     var fin = pend; pend = null;
     try { fin(); } catch (e) { console.error(e); }
   }
-  function reajustar() { pintar(); Object.keys(cx).forEach(function (k) { try { cx[k].resize(); } catch (e) {} }); }
+  function reajustar() {
+    var p = $("panel"); if (!p || !p.getClientRects().length) return;
+    pintar();
+    var roto = Object.keys(cx).some(function (k) { return cx[k].width < 10 || cx[k].height < 10; });
+    if (roto) { dibujar(); return; }
+  }
   function ligar() {
     ligado = true;
     $("mods").addEventListener("click", function (ev) { var b = ev.target.closest(".mod"); if (b) { st.mod = b.getAttribute("data-m"); tarjetas(); dibujar(); } });

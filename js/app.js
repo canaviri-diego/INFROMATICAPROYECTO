@@ -60,7 +60,7 @@
   }
 
   // Acceso de solo lectura para js/estadistica.js y js/auditoria.js
-  window.DASH = { regs: filtrar, todos: function () { return datos; }, filtroCsv: function () { exportar(); }, propios: function () { return propios; },
+  window.DASH = { redibujar: function () { render(); }, regs: filtrar, todos: function () { return datos; }, filtroCsv: function () { exportar(); }, propios: function () { return propios; },
     poner: function (l) {
       datos = l || window.ENCUESTAS.slice(); propios = !!l; estado.uni = "Todas";
       try { if (l) localStorage.setItem("encuestas_ia", JSON.stringify(l)); else localStorage.removeItem("encuestas_ia"); } catch (e) {}
@@ -70,7 +70,7 @@
   // ---------------- Estilo global de gráficos ----------------
   Chart.defaults.color = "#ffffff";
   Chart.defaults.font.family = '"Segoe UI",system-ui,Arial,sans-serif';
-  Chart.defaults.animation = { duration: 1100, easing: "easeOutQuart" };
+  Chart.defaults.animation = false; // sin animación: evita gráficos a medio dibujar al cambiar rápido de opción
   function ejes() {
     return {
       x: { grid: { color: "rgba(255,255,255,.07)" }, ticks: { color: "#a9b4c2" } },
@@ -89,7 +89,7 @@
     dibujar(id, {
       type: "doughnut",
       data: { labels: etiquetas, datasets: [{ data: valores, backgroundColor: NEON, borderColor: "#10398a", borderWidth: 3, hoverOffset: 10 }] },
-      options: { maintainAspectRatio: false, cutout: "58%", animation: { animateRotate: true, animateScale: true, duration: 1200 },
+      options: { maintainAspectRatio: false, cutout: "58%",
         plugins: { legend: { position: "bottom" },
           tooltip: { callbacks: { label: function (c) { return " " + c.label + ": " + c.raw + " (" + coma(pct(c.raw, valores.reduce(function (a, b) { return a + b; }, 0))) + " %)"; } } } } }
     });

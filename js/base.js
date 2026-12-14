@@ -12,16 +12,28 @@
     Array.prototype.forEach.call(tabs, function (b) { if (b.getAttribute("data-t") === t) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
     reajustar();
   }
-  // Chart.js dibuja en 0×0 si el lienzo estaba oculto: al mostrar la sección se reajusta y se redibuja.
+  // Chart.js dibuja en 0×0 si el lienzo estaba oculto: al mostrar la sección se comprueba cada gráfico y, si falta, se vuelve a crear.
+  function visible(el) { return !!el && el.getClientRects().length > 0 && el.getBoundingClientRect().width > 0; }
+  var tmr = null;
   function reajustar() {
-    var f = function () {
+    clearTimeout(tmr);
+    tmr = setTimeout(function () {
+      var rotos = false;
       if (window.EST && window.EST.reajustar) window.EST.reajustar();
       if (window.Chart && Chart.instances) Object.keys(Chart.instances).forEach(function (k) {
-        var c = Chart.instances[k]; if (c && c.canvas && c.canvas.offsetParent) { c.resize(); c.update("none"); }
+        var c = Chart.instances[k]; if (!c || !c.canvas || !visible(c.canvas)) return;
+        if (c.width < 10 || c.height < 10) rotos = true; 
       });
-    };
-    requestAnimationFrame(function () { requestAnimationFrame(f); });
+      if (rotos && D.redibujar) D.redibujar();
+      // segunda comprobación por si el navegador aún no terminó de calcular el diseño
+      setTimeout(function () {
+        var aun = false;
+        if (window.Chart && Chart.instances) Object.keys(Chart.instances).forEach(function (k) { var c = Chart.instances[k]; if (c && c.canvas && visible(c.canvas) && (c.width < 10 || c.height < 10)) aun = true; });
+        if (aun && D.redibujar) D.redibujar();
+      }, 250);
+    }, 60);
   }
+  if (window.ResizeObserver) { var ro = new ResizeObserver(reajustar); ["panel", "preguntas"].forEach(function (i) { if ($(i)) ro.observe($(i)); }); }
   window.addEventListener("resize", reajustar);
   Array.prototype.forEach.call(tabs, function (b) { b.addEventListener("click", function () { ver(b.getAttribute("data-t")); }); });
   ver("resumen");
